@@ -1,3 +1,4 @@
+import os
 import requests
 import pandas as pd
 import json
@@ -16,6 +17,8 @@ def extract_data() -> pd.DataFrame:
         raise Exception("Falha na extração dos dados")
 
     data = response.json()
+
+    os.makedirs(os.path.dirname(RAW_PATH), exist_ok=True)
 
     with open(RAW_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
